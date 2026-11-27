@@ -29,7 +29,12 @@ class HaxeTaskProvider {
 	}
 
 	public function resolveTask(task:Task, ?token:CancellationToken):ProviderResult<Task> {
-		return taskConfiguration.createTask(task.definition, "active configuration", displayArguments.arguments ?? []);
+		final args = displayArguments.arguments;
+		// no active configuration yet, and haxe without args exits with 0 without compiling
+		if (args == null || args.length == 0) {
+			return js.Lib.undefined;
+		}
+		return taskConfiguration.createTask(task.definition, "active configuration", args);
 	}
 }
 
